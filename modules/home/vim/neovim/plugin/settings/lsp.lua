@@ -139,6 +139,20 @@ local servers = {
     gopls = {
         settings = {
             gopls = {
+                -- Bazel: skip the output symlinks and node_modules.
+                directoryFilters = {
+                    "-**/bazel-bin",
+                    "-**/bazel-out",
+                    "-**/bazel-testlogs",
+                    "-**/node_modules",
+                },
+                -- Bazel: reload packages when build files change.
+                workspaceFiles = {
+                    "**/BUILD",
+                    "**/BUILD.bazel",
+                    "**/*.bzl",
+                    "**/MODULE.bazel",
+                },
                 semanticTokens = true,
                 semanticTokenTypes = {
                     string = false,
