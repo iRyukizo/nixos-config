@@ -5,6 +5,7 @@ let
 
   toImport = [
     "cc"
+    "go-bazel"
     "lua"
     "nix"
     "rust"
